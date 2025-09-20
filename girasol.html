@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Girasol Animado</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to top, #4CAF50 0%, #87CEEB 100%);
+      overflow: hidden;
+    }
+.mensaje {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+   background: radial-gradient(circle at center, #04c7b3, #06d025);
+  text-align: center;
+  color: rgb(0, 0, 0);
+  font-size: 20px;
+  font-family: Courier New
+, sans-serif, sans-serif;
+  padding: 10px;
+}
+ .jardin {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 150px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .girasol {
+      position: relative;
+      width: 200px;
+      height: 200px;
+    }
+
+    .centro {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      background: #6b4f2c;
+        border: 2px solid #000000; 
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      animation: aparecer 1.5s ease forwards 1.5s;
+      z-index: 2;
+    }
+
+    .petalo {
+      position: absolute;
+      width: 60px;
+      height: 100px;
+      background: #ffd700;
+      border: 2px solid #ff8c00; 
+      border-radius: 50%;
+      top: 25%;
+      left: 35%;
+      transform-origin: center center; 
+      transform: translate(-50%, -100%) scale(0);
+      
+    }
+
+  
+    .petalo:nth-child(1)  { transform: rotate(0deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(2)  { transform: rotate(18deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(3)  { transform: rotate(36deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(4)  { transform: rotate(54deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(5)  { transform: rotate(72deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(6)  { transform: rotate(90deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(7)  { transform: rotate(108deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(8)  { transform: rotate(126deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(9)  { transform: rotate(144deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(10) { transform: rotate(162deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(11) { transform: rotate(180deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(12) { transform: rotate(198deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(13) { transform: rotate(216deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(14) { transform: rotate(234deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(15) { transform: rotate(252deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(16) { transform: rotate(270deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(17) { transform: rotate(288deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(18) { transform: rotate(306deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(19) { transform: rotate(324deg) translate(0, -100%) scale(1); }
+    .petalo:nth-child(20) { transform: rotate(342deg) translate(0, -100%) scale(1); }
+
+    .tallo {
+      position: absolute;
+      width: 20px;
+      height: 250px;
+      background: green;
+       border: 2px solid #000000; 
+      top: 200px;
+      left: 50%;
+      transform: translateX(-50%) scaleY(0);
+      animation: crecerTallo 2s ease forwards 2s;
+      border-radius: 10px;
+    }
+
+    @keyframes aparecer {
+      to { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes abrir {
+      to { transform: translate(-50%, -100%) scale(1); }
+    }
+
+    @keyframes crecerTallo {
+      to { transform: translateX(-50%) scaleY(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="mensaje">
+    Espero que te guste, no sé programar muy bien, pero te quise regalar esto. Te ves muy linda hoy 💛
+
+    Tu manera de hablar, dulce y ligera 💛, hace que mi día siempre sea primavera 🌷. Cada gesto tuyo, tan lleno de encanto, 
+    me hace sentir que el mundo es más alto 🌈. Eres linda no solo por tu apariencia , sino por tu corazón y tu presencia ❤️.
+  </div>
+
+  <div class="jardin">
+
+    <div class="girasol">
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="centro"></div>
+      <div class="tallo"></div>
+    </div>
+
+    <div class="girasol">
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="centro"></div>
+      <div class="tallo"></div>
+    </div>
+
+ 
+    <div class="girasol">
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+      <div class="centro"></div>
+      <div class="tallo"></div>
+    </div>
+  </div>
+</body>
+</html>
+

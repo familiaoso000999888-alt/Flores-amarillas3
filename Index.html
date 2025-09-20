@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flor del día</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: radial-gradient(circle at center, #04c7b3, #06d025);
+      margin: 0;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      background: radial-gradient(circle at center, #a3cf05, #07c7a1);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: #fff;
+      margin-top: 50px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      cursor: pointer;
+      background: #b09706;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #ffcc00;
+    }
+
+    
+    .tulipan-container {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+
+    .tulipan {
+      position: relative;
+      width: 20px;
+      margin: 0 2px;
+    }
+
+    .tallo {
+      width: 4px;
+      background: linear-gradient(to top, #0a5f0a, #33aa33);
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .hoja {
+      width: 12px;
+      height: 20px;
+      background: linear-gradient(to top left, #0a5f0a, #33aa33);
+      border-radius: 50% 50% 0 0;
+      position: absolute;
+      bottom: 20px;
+      left: -8px;
+      transform: rotate(-20deg);
+    }
+
+    .hoja.right {
+      left: auto;
+      right: -8px;
+      transform: rotate(20deg);
+    }
+
+    .petalos {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .petalo {
+      width: 20px;
+      height: 25px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-bottom: -8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .petalo::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 25px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      transform: rotate(-20deg);
+      top: 0;
+      left: -10px;
+    }
+
+    .petalo::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 25px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      transform: rotate(20deg);
+      top: 0;
+      left: 10px;
+    }
+
+    .tulipan.red .petalo,
+    .tulipan.red .petalo::before,
+    .tulipan.red .petalo::after { background: #ff3366; }
+
+    .tulipan.yellow .petalo,
+    .tulipan.yellow .petalo::before,
+    .tulipan.yellow .petalo::after { background: #ffeb3b; }
+
+    .tulipan.pink .petalo,
+    .tulipan.pink .petalo::before,
+    .tulipan.pink .petalo::after { background: #ff66cc; }
+
+    .tulipan.orange .petalo,
+    .tulipan.orange .petalo::before,
+    .tulipan.orange .petalo::after { background: #ff9900; }
+
+  </style>
+</head>
+<body>
+  <h1>¿Qué color de flor se regala el día de hoy?</h1>
+  <form action="girasol.html" method="get" onsubmit="return validar()">
+    <input type="text" id="respuesta" placeholder="Escribe aquí..." required>
+    <button type="submit">Enviar</button>
+  </form>
+<h1>Sabes nose como regalrte unas flores amarillas sin que sepas quien soy, pero esto es lo que se me gutas y eso es lo que importa</h1>
+
+<img src=https://images.vexels.com/media/users/3/222829/isolated/preview/1e5ae79efff4653e8db8e10059b4dd78-flores-amarillas-rama-ilustracion-flores.png 
+width="390"
+  height="300" /> 
+<div class="tulipan-container">
+   
+    <script>
+      const colors = ['red', 'yellow', 'pink', 'orange'];
+      const container = document.createElement('div');
+      for (let i = 0; i < 30; i++) {
+        const tulipan = document.createElement('div');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const height = 50 + Math.floor(Math.random() * 30); 
+        tulipan.className = `tulipan ${color}`;
+        tulipan.style.height = `${height}px`;
+
+        const tallo = document.createElement('div');
+        tallo.className = 'tallo';
+        tallo.style.height = `${height}px`;
+
+        const hoja1 = document.createElement('div');
+        hoja1.className = 'hoja';
+        const hoja2 = document.createElement('div');
+        hoja2.className = 'hoja right';
+        tallo.appendChild(hoja1);
+        tallo.appendChild(hoja2);
+
+        const petalos = document.createElement('div');
+        petalos.className = 'petalos';
+        const petalo = document.createElement('div');
+        petalo.className = 'petalo';
+        petalos.appendChild(petalo);
+
+        tulipan.appendChild(tallo);
+        tulipan.appendChild(petalos);
+        document.querySelector('.tulipan-container').appendChild(tulipan);
+      }
+    </script>
+  </div>
+
+  <script>
+    function validar() {
+      const valor = document.getElementById("respuesta").value.trim().toLowerCase();
+      if (valor === "amarilla") {
+        return true;
+      } else {
+        alert("La respuesta correcta es 'amarilla'. Intenta de nuevo.");
+        return false;
+      }
+    }
+  </script>
+</body>
+</html>
